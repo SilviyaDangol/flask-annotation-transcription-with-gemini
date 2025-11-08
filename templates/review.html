@@ -1,0 +1,255 @@
+<!--<!DOCTYPE html>-->
+<!--<html>-->
+<!--<head>-->
+<!--    <title>OCR Review</title>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: Arial, sans-serif;-->
+<!--            display: flex;-->
+<!--            flex-direction: row;-->
+<!--            padding: 40px;-->
+<!--            gap: 30px;-->
+<!--            height: 100vh;-->
+<!--            box-sizing: border-box;-->
+<!--        }-->
+
+<!--        .image-box {-->
+<!--            flex: 3;-->
+<!--            display: flex;-->
+<!--            align-items: flex-start;-->
+<!--            justify-content: center;-->
+<!--        }-->
+
+<!--        .image-box img {-->
+<!--            width: 100%;-->
+<!--            height: auto;-->
+<!--            max-height: 95vh;-->
+<!--            object-fit: contain;-->
+<!--            border: 1px solid #ccc;-->
+<!--        }-->
+
+<!--        .text-box {-->
+<!--            flex: 2;-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--        }-->
+
+<!--        textarea {-->
+<!--            width: 100%;-->
+<!--            height: 300px;-->
+<!--            font-size: 22px;-->
+<!--            padding: 12px;-->
+<!--            resize: vertical;-->
+<!--            line-height: 1.6;-->
+<!--        }-->
+
+<!--        .buttons {-->
+<!--            display: flex;-->
+<!--            gap: 10px;-->
+<!--            margin-top: 10px;-->
+<!--        }-->
+
+<!--        button {-->
+<!--            padding: 10px 25px;-->
+<!--            font-size: 16px;-->
+<!--            border: none;-->
+<!--            cursor: pointer;-->
+<!--        }-->
+
+<!--        .approve {-->
+<!--            background-color: #4CAF50;-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        .approve:hover {-->
+<!--            background-color: #388e3c;-->
+<!--        }-->
+
+<!--        .nav {-->
+<!--            background-color: #e0e0e0;-->
+<!--            color: black;-->
+<!--        }-->
+
+<!--        .nav:hover {-->
+<!--            background-color: #c0c0c0;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--    <div class="image-box">-->
+<!--        <img src="/image/{{ image_file }}" alt="OCR Image">-->
+<!--    </div>-->
+<!--    <div class="text-box">-->
+<!--        <form method="POST" action="/approve">-->
+<!--            <input type="hidden" name="image_file" value="{{ image_file }}">-->
+<!--            <input type="hidden" name="index" value="{{ index }}">-->
+<!--            <label style="font-weight:bold; margin-bottom: 5px;">Edit OCR Text:</label>-->
+<!--            <textarea name="ocr_text">{{ text }}</textarea>-->
+<!--            <div class="buttons">-->
+<!--                {% if index > 0 %}-->
+<!--                <a href="{{ url_for('review', index=index - 1) }}">-->
+<!--                    <button type="button" class="nav">⬅️ Previous</button>-->
+<!--                </a>-->
+<!--                {% endif %}-->
+
+<!--                <a href="{{ url_for('review', index=index + 1) }}">-->
+<!--                    <button type="button" class="nav">➡️ Next</button>-->
+<!--                </a>-->
+
+<!--                <button type="submit" class="approve">✓ Approve</button>-->
+<!--            </div>-->
+<!--        </form>-->
+<!--    </div>-->
+<!--<script>-->
+<!--document.addEventListener("DOMContentLoaded", function () {-->
+<!--    const textarea = document.querySelector("textarea");-->
+<!--    const form = document.querySelector("form");-->
+
+<!--    textarea.addEventListener("keydown", function (e) {-->
+<!--        if (e.key === "Enter" && !e.shiftKey) {-->
+<!--            e.preventDefault();  // prevent newline-->
+<!--            form.submit();       // submit the form-->
+<!--        }-->
+<!--    });-->
+<!--});-->
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OCR Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: row;
+            padding: 40px;
+            gap: 30px;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .image-box {
+            flex: 3.5;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: auto;
+            max-height: 95vh;
+            object-fit: contain;
+            border: 1px solid #ccc;
+        }
+
+        .text-box {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            font-size: 24px; /* Nepali friendly */
+            padding: 12px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .approve {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .approve:hover {
+            background-color: #388e3c;
+        }
+
+        .skip {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .skip:hover {
+            background-color: #d32f2f;
+        }
+
+        .nav {
+            background-color: #e0e0e0;
+            color: black;
+        }
+
+        .nav:hover {
+            background-color: #c0c0c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="image-box">
+        <img src="/image/{{ image_file }}" alt="OCR Image">
+    </div>
+    <div class="text-box">
+        <form method="POST" action="/approve">
+            <input type="hidden" name="image_file" value="{{ image_file }}">
+            <input type="hidden" name="index" value="{{ index }}">
+            <input type="hidden" name="action" id="action-input" value="approve">
+
+            <label style="font-weight:bold; margin-bottom: 5px;">Edit OCR Text:</label>
+            <textarea name="ocr_text" style="font-family: Noto Sans Devanagari;">{{ text }}</textarea>
+
+            <div class="buttons">
+                {% if index > 0 %}
+                <a href="{{ url_for('review', index=index - 1) }}">
+                    <button type="button" class="nav">⬅️ Previous</button>
+                </a>
+                {% endif %}
+
+                <a href="{{ url_for('review', index=index + 1) }}">
+                    <button type="button" class="nav">➡️ Next</button>
+                </a>
+
+                <button type="submit" class="approve" onclick="setAction('approve')">✓ Approve</button>
+                <button type="submit" class="skip" onclick="setAction('skip')">⏭️ Skip</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function setAction(action) {
+            document.getElementById('action-input').value = action;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const textarea = document.querySelector("textarea");
+            const form = document.querySelector("form");
+
+            textarea.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();  // prevent newline
+                    setAction('approve'); // default action
+                    form.submit();       // submit the form
+                }
+            });
+        });
+    </script>
+</body>
+</html>

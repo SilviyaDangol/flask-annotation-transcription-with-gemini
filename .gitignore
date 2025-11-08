@@ -1,0 +1,7 @@
+.idea/
+.venv/
+annotate/
+EasyOCRDataset/
+.env
+annotated/
+annotated/failed_Imgs
